@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XV Años - Mónica Ramírez Villegas</title>
+    
+    <!-- Fuentes elegantes -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rosa-blush: #f8c8dc;
+            --rosa-claro: #fce4ec;
+            --rosa-muy-claro: #fff0f5;
+            --dorado: #d4af37;
+            --dorado-claro: #e8d4a8;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--rosa-muy-claro) 0%, var(--rosa-claro) 50%, var(--blanco) 100%);
+            background-attachment: fixed;
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           PANTALLA DE APERTURA CON FLORES - OPTIMIZADA
+        ============================================ */
+        .flower-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background-image: url('https://www.genspark.ai/api/files/s/Q6juTc67');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+            visibility: visible;
+        }
+
+        .flower-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .flower-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 240, 245, 0.1);
+            z-index: 1;
+        }
+
+        .flower-petals {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .petal {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            background: linear-gradient(135deg, rgba(248, 200, 220, 0.4), rgba(252, 228, 236, 0.3));
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            will-change: transform;
+        }
+
+        .petal.top-left {
+            top: 0;
+            left: 0;
+            border-radius: 0 0 100% 0;
+            transform-origin: bottom right;
+        }
+
+        .petal.top-right {
+            top: 0;
+            right: 0;
+            border-radius: 0 0 0 100%;
+            transform-origin: bottom left;
+        }
+
+        .petal.bottom-left {
+            bottom: 0;
+            left: 0;
+            border-radius: 0 100% 0 0;
+            transform-origin: top right;
+        }
+
+        .petal.bottom-right {
+            bottom: 0;
+            right: 0;
+            border-radius: 100% 0 0 0;
+            transform-origin: top left;
+        }
+
+        .flower-screen.opening .petal.top-left {
+            transform: translate(-120%, -120%) rotate(-45deg) scale(1.1);
+            opacity: 0;
+        }
+
+        .flower-screen.opening .petal.top-right {
+            transform: translate(120%, -120%) rotate(45deg) scale(1.1);
+            opacity: 0;
+        }
+
+        .flower-screen.opening .petal.bottom-left {
+            transform: translate(-120%, 120%) rotate(45deg) scale(1.1);
+            opacity: 0;
+        }
+
+        .flower-screen.opening .petal.bottom-right {
+            transform: translate(120%, 120%) rotate(-45deg) scale(1.1);
+            opacity: 0;
+        }
+
+        .flower-center {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 50px 60px;
+            border-radius: 35px;
+            box-shadow: 0 20px 60px rgba(248, 200, 220, 0.4),
+                        0 0 0 1px rgba(248, 200, 220, 0.2);
+            animation: pulse 3s ease-in-out infinite;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 20px 60px rgba(248, 200, 220, 0.4),
+                            0 0 0 1px rgba(248, 200, 220, 0.2);
+            }
+            50% { 
+                transform: scale(1.03);
+                box-shadow: 0 25px 70px rgba(248, 200, 220, 0.6),
+                            0 0 0 1px rgba(248, 200, 220, 0.3);
+            }
+        }
+
+        .flower-center h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--rosa-blush);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(248, 200, 220, 0.3);
+        }
+
+        .flower-center p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: var(--dorado);
+            animation: bounce 2.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ============================================
+           SPLASH SCREEN
+        ============================================ */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background: linear-gradient(135deg, var(--rosa-muy-claro), var(--rosa-claro));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 1s ease, visibility 1s ease;
+            visibility: visible;
+        }
+
+        .splash-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-content {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .splash-content h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: var(--rosa-blush);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 15px rgba(248, 200, 220, 0.4);
+            line-height: 1.2;
+        }
+
+        .splash-content p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--dorado);
+            margin-bottom: 40px;
+        }
+
+        .btn-entrar {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, var(--rosa-blush), var(--dorado));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(248, 200, 220, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-entrar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(248, 200, 220, 0.6);
+        }
+
+        /* ============================================
+           CONTROL DE MÚSICA FLOTANTE - DISEÑO MINIMALISTA
+        ============================================ */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9998;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(248, 200, 220, 0.25);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(248, 200, 220, 0.3);
+        }
+
+        .music-control:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(248, 200, 220, 0.35);
+        }
+
+        .music-control::after {
+            content: "";
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 10px 0 10px 16px;
+            border-color: transparent transparent transparent var(--rosa-blush);
+            margin-left: 3px;
+        }
+
+        .music-control.paused::after {
+            border-width: 0;
+            width: 14px;
+            height: 18px;
+            margin-left: 0;
+            background: linear-gradient(to right, 
+                var(--rosa-blush) 0%, 
+                var(--rosa-blush) 35%, 
+                transparent 35%, 
+                transparent 65%, 
+                var(--rosa-blush) 65%, 
+                var(--rosa-blush) 100%);
+        }
+
+        /* ============================================
+           SECCIÓN HERO
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(248, 200, 220, 0.1), transparent);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            color: var(--rosa-blush);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 20px rgba(248, 200, 220, 0.4);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--dorado);
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .hero .date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #555;
+        }
+
+        /* ============================================
+           CUENTA REGRESIVA - DISEÑO MINIMALISTA
+        ============================================ */
+        .countdown-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: rgba(255, 240, 245, 0.3);
+        }
+
+        .countdown-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--rosa-blush);
+            margin-bottom: 50px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 35px 30px;
+            border-radius: 35px;
+            min-width: 140px;
+            box-shadow: 0 5px 20px rgba(248, 200, 220, 0.15);
+            border: 1px solid rgba(248, 200, 220, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(248, 200, 220, 0.25);
+        }
+
+        .countdown-item span {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--rosa-blush);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .countdown-item p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* ============================================
+           MENSAJE DE INVITACIÓN
+        ============================================ */
+        .invitation-message {
+            max-width: 900px;
+            margin: -40px auto 60px;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 35px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(248, 200, 220, 0.2);
+            border: 1px solid rgba(248, 200, 220, 0.3);
+        }
+
+        .invitation-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--rosa-claro), var(--rosa-muy-claro));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 25px rgba(248, 200, 220, 0.2);
+        }
+
+        .invitation-message p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #666;
+            margin: 0;
+        }
+
+        /* ============================================
+           SECCIONES GENERALES
+        ============================================ */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--rosa-blush);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--rosa-blush), var(--dorado));
+        }
+
+        /* ============================================
+           FAMILIA - GLASS MORPHISM CARDS
+        ============================================ */
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .family-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(248, 200, 220, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .family-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(248, 200, 220, 0.5);
+        }
+
+        .family-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--rosa-blush), var(--rosa-claro));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 25px rgba(248, 200, 220, 0.3);
+        }
+
+        .family-card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--dorado);
+            margin-bottom: 15px;
+        }
+
+        .family-card p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           ITINERARIO - TIMELINE MINIMALISTA
+        ============================================ */
+        .itinerario-section {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--rosa-blush), var(--dorado));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+            opacity: 0;
+            animation: fadeInTimeline 0.6s ease forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+
+        @keyframes fadeInTimeline {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-dot {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--rosa-blush), var(--dorado));
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(248, 200, 220, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            z-index: 2;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            width: 45%;
+            box-shadow: 0 10px 30px rgba(248, 200, 220, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        .timeline-time {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--rosa-blush);
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--dorado);
+            margin-bottom: 5px;
+        }
+
+        .timeline-description {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* ============================================
+           CEREMONIA Y RECEPCIÓN
+        ============================================ */
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .event-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(248, 200, 220, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(248, 200, 220, 0.5);
+        }
+
+        .event-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--rosa-blush), var(--rosa-claro));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 25px rgba(248, 200, 220, 0.3);
+        }
+
+        .event-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--rosa-blush);
+            margin-bottom: 10px;
+        }
+
+        .event-time {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: var(--dorado);
+            margin-bottom: 20px;
+        }
+
+        .event-card p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-map {
+            display: inline-block;
+            padding: 12px 35px;
+            background: linear-gradient(135deg, var(--rosa-blush), var(--dorado));
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(248, 200, 220, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-map:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(248, 200, 220, 0.5);
+        }
+
+        /* ============================================
+           GALERÍA DE FOTOS - OPTIMIZADA
+        ============================================ */
+        .gallery-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(248, 200, 220, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+            aspect-ratio: 3/4;
+            will-change: transform;
+        }
+
+        .gallery-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .gallery-slide.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.5);
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            -webkit-font-smoothing: antialiased;
+            filter: brightness(1.05) contrast(1.05) saturate(1.1);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: var(--rosa-blush);
+            text-align: center;
+        }
+
+        .gallery-dots {
+            text-align: center;
+            margin-top: 25px;
+            padding: 10px;
+        }
+
+        .gallery-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin: 0 6px;
+            background: var(--rosa-claro);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .gallery-dot:hover {
+            background: var(--rosa-blush);
+            transform: scale(1.2);
+        }
+
+        .gallery-dot.active {
+            background: var(--rosa-blush);
+            transform: scale(1.4);
+            border-color: var(--rosa-blush);
+        }
+
+        /* ============================================
+           CÓDIGO DE VESTIMENTA
+        ============================================ */
+        .dress-code {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(248, 200, 220, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .dress-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--rosa-blush), var(--rosa-claro));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3.5rem;
+            box-shadow: 0 10px 25px rgba(248, 200, 220, 0.3);
+        }
+
+        .dress-code h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--rosa-blush);
+            margin-bottom: 15px;
+        }
+
+        .dress-code .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--dorado);
+            margin-bottom: 25px;
+        }
+
+        .dress-code p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .dress-note {
+            background: linear-gradient(135deg, var(--rosa-muy-claro), var(--rosa-claro));
+            padding: 20px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-style: italic;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            background: rgba(248, 200, 220, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: var(--dorado);
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 768px) {
+            html {
+                font-size: 16px;
+            }
+
+            body {
+                overflow-x: hidden;
+            }
+
+            .hero {
+                padding: 30px 15px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+                margin-bottom: 15px;
+            }
+
+            .hero p {
+                font-size: 1.4rem;
+            }
+
+            .hero .date {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 60px 15px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .countdown-section {
+                padding: 60px 15px;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .countdown-item {
+                min-width: 85px;
+                padding: 20px 15px;
+            }
+
+            .countdown-item span {
+                font-size: 2.5rem;
+            }
+
+            .countdown-item p {
+                font-size: 0.75rem;
+            }
+
+            .invitation-message {
+                margin: -20px 20px 40px;
+                padding: 35px 25px;
+            }
+
+            .invitation-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2.2rem;
+            }
+
+            .invitation-message p {
+                font-size: 1rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+                transform: translateX(0);
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 60px !important;
+            }
+
+            .flower-center {
+                padding: 35px 30px;
+            }
+
+            .flower-center h1 {
+                font-size: 2.5rem;
+            }
+
+            .flower-center p {
+                font-size: 1.1rem;
+            }
+
+            .splash-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .splash-content p {
+                font-size: 1.4rem;
+            }
+
+            .btn-entrar {
+                font-size: 1rem;
+                padding: 12px 40px;
+            }
+        }
+
+        /* ============================================
+           ANIMACIONES SCROLL REVEAL
+        ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         PANTALLA DE APERTURA CON FLORES
+    ============================================ -->
+    <div class="flower-screen" id="flowerScreen">
+        <div class="flower-petals">
+            <div class="petal top-left"></div>
+            <div class="petal top-right"></div>
+            <div class="petal bottom-left"></div>
+            <div class="petal bottom-right"></div>
+        </div>
+        <div class="flower-center">
+            <h1>Mónica</h1>
+            <p>✨ Toca para abrir ✨</p>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SPLASH SCREEN
+    ============================================ -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <h1>Mónica</h1>
+            <p>Mis XV Años</p>
+            <button class="btn-entrar" onclick="enterInvitation()">Entrar a la Invitación</button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         CONTROL DE MÚSICA
+    ============================================ -->
+    <div class="music-control" id="musicControl" onclick="toggleMusic()"></div>
+
+    <!-- Audio de fondo -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.genspark.ai/api/files/s/aCIiI4il" type="audio/mpeg">
+    </audio>
+
+    <!-- ============================================
+         CONTENIDO PRINCIPAL
+    ============================================ -->
+    <main id="mainContent" style="display: none;">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content fade-in">
+                <h1>Mónica Ramírez Villegas</h1>
+                <p>Mis XV Años</p>
+                <div class="date">26 de Diciembre de 2025</div>
+            </div>
+        </section>
+
+        <!-- MENSAJE DE INVITACIÓN -->
+        <div class="invitation-message fade-in">
+            <div class="invitation-icon">💝</div>
+            <p>Con inmensa alegría, te invito a celebrar junto a mí este día tan especial. Tu presencia hará de este momento un recuerdo inolvidable.</p>
+        </div>
+
+        <!-- CUENTA REGRESIVA -->
+        <section class="countdown-section">
+            <h2>Faltan...</h2>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span id="days">0</span>
+                    <p>Días</p>
+                </div>
+                <div class="countdown-item">
+                    <span id="hours">0</span>
+                    <p>Horas</p>
+                </div>
+                <div class="countdown-item">
+                    <span id="minutes">0</span>
+                    <p>Minutos</p>
+                </div>
+                <div class="countdown-item">
+                    <span id="seconds">0</span>
+                    <p>Segundos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAMILIA -->
+        <section class="section">
+            <h2 class="section-title fade-in">Mis Papás y Padrinos</h2>
+            <div class="family-grid">
+                <div class="family-card fade-in">
+                    <div class="family-icon">👨‍👩‍👧</div>
+                    <h3>Mis Papás</h3>
+                    <p>Guillermo Ramírez<br>Rocío Villegas</p>
+                </div>
+                <div class="family-card fade-in">
+                    <div class="family-icon">💝</div>
+                    <h3>Mis Padrinos</h3>
+                    <p>Alejandro Hernández<br>Janeth Blancarte</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ITINERARIO -->
+        <section class="section itinerario-section">
+            <h2 class="section-title">Itinerario</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">⛪</div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">05:00 PM</div>
+                        <div class="timeline-title">Ceremonia Religiosa</div>
+                        <div class="timeline-description">Parroquia de la Santísima Trinidad</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">🎊</div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">07:00 PM</div>
+                        <div class="timeline-title">Recepción</div>
+                        <div class="timeline-description">Salón Sociales Zomay</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CEREMONIA RELIGIOSA -->
+        <section class="section">
+            <h2 class="section-title fade-in">Ceremonia Religiosa</h2>
+            <div class="event-grid">
+                <div class="event-card fade-in">
+                    <div class="event-icon">⛪</div>
+                    <h3>Parroquia de la Santísima Trinidad</h3>
+                    <div class="event-time">5:00 PM</div>
+                    <p>Diócesis de Ecatepec<br>
+                    Cda. de Bugambilias esq. con Ciprés<br>
+                    Col. Ejidos de San Cristóbal</p>
+                    <a href="https://maps.app.goo.gl/cNGGK5SuaJCBipVY6?g_st=aw" target="_blank" class="btn-map">📍 Ver en Google Maps</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECEPCIÓN -->
+        <section class="section">
+            <h2 class="section-title fade-in">Recepción</h2>
+            <div class="event-grid">
+                <div class="event-card fade-in">
+                    <div class="event-icon">🎊</div>
+                    <h3>Salón Sociales Zomay</h3>
+                    <div class="event-time">7:00 PM</div>
+                    <p>Priv. de San Luis 005<br>
+                    La Magdalena Huizachitla<br>
+                    San Francisco Coacalco, Méx.</p>
+                    <a href="https://maps.app.goo.gl/gathjGVthBqXv2bV9?g_st=aw" target="_blank" class="btn-map">📍 Ver en Google Maps</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERÍA -->
+        <section class="section">
+            <h2 class="section-title fade-in">Galería</h2>
+            <div class="gallery-container fade-in">
+                <div class="gallery-slide active">
+                    <img src="https://www.genspark.ai/api/files/s/1FVh70Qd" alt="Mónica bebé con filtro" loading="eager">
+                </div>
+                <div class="gallery-slide">
+                    <img src="https://www.genspark.ai/api/files/s/OAI7oBXP" alt="Mónica con gorro navideño azul" loading="lazy">
+                </div>
+                <div class="gallery-slide">
+                    <img src="https://www.genspark.ai/api/files/s/hVBET49R" alt="Mónica con pastel de cumpleaños" loading="lazy">
+                </div>
+                <div class="gallery-slide">
+                    <img src="https://www.genspark.ai/api/files/s/X8MTGgUq" alt="Mónica con collar y top lila" loading="lazy">
+                </div>
+                <div class="gallery-slide">
+                    <img src="https://www.genspark.ai/api/files/s/1BN10cWz" alt="Mónica actual con sudadera roja" loading="lazy">
+                </div>
+            </div>
+            <div class="gallery-dots">
+                <span class="gallery-dot active" onclick="currentSlide(0)"></span>
+                <span class="gallery-dot" onclick="currentSlide(1)"></span>
+                <span class="gallery-dot" onclick="currentSlide(2)"></span>
+                <span class="gallery-dot" onclick="currentSlide(3)"></span>
+                <span class="gallery-dot" onclick="currentSlide(4)"></span>
+            </div>
+        </section>
+
+        <!-- CÓDIGO DE VESTIMENTA -->
+        <section class="section">
+            <h2 class="section-title fade-in">Código de Vestimenta</h2>
+            <div class="dress-code fade-in">
+                <div class="dress-icon">👗</div>
+                <h3>Código de vestimenta</h3>
+                <div class="subtitle">Formal</div>
+                <p>🚫 No llevar mezclilla</p>
+                <div class="dress-note">
+                    💕 El color rosa está reservado para la quinceañera 💕
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" style="display: none;">
+        <p>¡Te esperamos para celebrar juntos! 💖</p>
+        <p>Mónica Ramírez Villegas - XV Años</p>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ============================================
+        // VARIABLES GLOBALES
+        // ============================================
+        const flowerScreen = document.getElementById('flowerScreen');
+        const splashScreen = document.getElementById('splashScreen');
+        const mainContent = document.getElementById('mainContent');
+        const footer = document.getElementById('footer');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicControl = document.getElementById('musicControl');
+        let slideIndex = 0;
+        let slideInterval;
+
+        // ============================================
+        // APERTURA DE FLORES
+        // ============================================
+        flowerScreen.addEventListener('click', function() {
+            this.classList.add('opening');
+            setTimeout(() => {
+                this.classList.add('hide');
+            }, 1500);
+        });
+
+        // ============================================
+        // ENTRAR A LA INVITACIÓN
+        // ============================================
+        function enterInvitation() {
+            splashScreen.classList.add('hide');
+            mainContent.style.display = 'block';
+            footer.style.display = 'block';
+            
+            // Reproducir música
+            backgroundMusic.play().catch(e => {
+                console.log('Autoplay bloqueado, requiere interacción del usuario');
+            });
+            
+            // Iniciar animaciones
+            setTimeout(() => {
+                revealOnScroll();
+            }, 100);
+            
+            // Iniciar slider de galería
+            startSlideshow();
+        }
+
+        // ============================================
+        // CONTROL DE MÚSICA
+        // ============================================
+        function toggleMusic() {
+            if (backgroundMusic.paused) {
+                backgroundMusic.play();
+                musicControl.classList.remove('paused');
+            } else {
+                backgroundMusic.pause();
+                musicControl.classList.add('paused');
+            }
+        }
+
+        // ============================================
+        // CUENTA REGRESIVA
+        // ============================================
+        const eventDate = new Date('December 26, 2025 17:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+
+            if (distance < 0) {
+                document.getElementById('days').textContent = '0';
+                document.getElementById('hours').textContent = '0';
+                document.getElementById('minutes').textContent = '0';
+                document.getElementById('seconds').textContent = '0';
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ============================================
+        // SLIDER DE GALERÍA
+        // ============================================
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.gallery-slide');
+            const dots = document.querySelectorAll('.gallery-dot');
+
+            if (index >= slides.length) slideIndex = 0;
+            if (index < 0) slideIndex = slides.length - 1;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        function currentSlide(index) {
+            slideIndex = index;
+            showSlide(slideIndex);
+            resetSlideshow();
+        }
+
+        function nextSlide() {
+            slideIndex++;
+            showSlide(slideIndex);
+        }
+
+        function startSlideshow() {
+            slideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function resetSlideshow() {
+            clearInterval(slideInterval);
+            startSlideshow();
+        }
+
+        // ============================================
+        // ANIMACIONES SCROLL REVEAL
+        // ============================================
+        function revealOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+    </script>
+
+</body>
+</html>
